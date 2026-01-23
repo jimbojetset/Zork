@@ -11,7 +11,6 @@ namespace Zork.Core
         public static void savegm_(Game game)
         {
             /* Local variables */
-            int i;
             //FILE* e;
 
             game.ParserVectors.prswon = false;
@@ -88,11 +87,7 @@ namespace Zork.Core
             }
 
             MessageHandler.rspeak_(game, 597);
-            return;
-
-        L100:
-            MessageHandler.rspeak_(game, 598);
-            /* 						!CANT DO IT. */
+            // Note: L100 label removed - save functionality not implemented
         } /* savegm_ */
 
         /* RESTORE- RESTORE GAME STATE */
@@ -100,7 +95,6 @@ namespace Zork.Core
         public static void rstrgm_(Game game)
         {
             /* Local variables */
-            int i, j, k;
             //            FILE* e;
 
             game.ParserVectors.prswon = false;
@@ -178,17 +172,7 @@ namespace Zork.Core
             //(void)fclose(e);
 
             MessageHandler.rspeak_(game, 599);
-            return;
-
-        L100:
-            MessageHandler.rspeak_(game, 598);
-            /* 						!CANT DO IT. */
-            return;
-
-        L200:
-            MessageHandler.rspeak_(game, 600);
-            /* 						!OBSOLETE VERSION */
-            //(void)fclose(e);
+            // Note: L100 and L200 labels removed - restore functionality not implemented
         }
 
         /* WALK- MOVE IN SPECIFIED DIRECTION */

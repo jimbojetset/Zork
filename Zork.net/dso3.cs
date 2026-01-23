@@ -169,20 +169,20 @@ namespace Zork.Core
             bool ret_val;
 
             /* Local variables */
-            char[] ans = new char[100];
+            string ans;
 
         L100:
             MessageHandler.rspeak_(game, q);
             /* 						!ASK */
             //(void) fflush(stdout);
             //(void) fgets(ans, sizeof ans, stdin);
-            MessageHandler.more_input();
+            ans = MessageHandler.more_input();
             /* 						!GET ANSWER */
-            if (ans[0] == 'Y' || ans[0] == 'y')
+            if (ans.Length > 0 && (ans[0] == 'Y' || ans[0] == 'y'))
             {
                 goto L200;
             }
-            if (ans[0] == 'N' || ans[0] == 'n')
+            if (ans.Length > 0 && (ans[0] == 'N' || ans[0] == 'n'))
             {
                 goto L300;
             }

@@ -874,7 +874,7 @@ namespace Zork.Core
             }
             MessageHandler.Speak(50, game);
             // 						!TIME TO FLY, JACK.
-            f = AdventurerHandler.moveto_(game, bats.batdrp[game.rnd_(9)], game.Player.Winner);
+            f = AdventurerHandler.moveto_(game, Bats.batdrp[game.rnd_(9)], game.Player.Winner);
             // 						!SELECT RANDOM DEST.
             ret_val = false;
             // 						!INDICATE NEW DESC NEEDED.
@@ -1437,8 +1437,6 @@ namespace Zork.Core
 
                 //bug_(70, ri);
                 throw new InvalidOperationException("70");
-
-                return ret_val;
 
             //  R38--	MIRROR D ROOM
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Zork.Core.Object;
 using Zork.Core.Room;
 
@@ -11,12 +12,22 @@ namespace Zork.Core.Helpers
     {
         public static Game LoadDataFile(string filename = "dtextc.dat")
         {
-            if (!File.Exists(filename))
+            // Look for the file relative to the executable's location
+            var assemblyLocation = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            var filePath = Path.Combine(assemblyLocation!, filename);
+            
+            if (!File.Exists(filePath))
+            {
+                // Fallback to current directory
+                filePath = filename;
+            }
+            
+            if (!File.Exists(filePath))
             {
                 throw new FileNotFoundException("Unable to find data file: " + filename);
             }
 
-            var bytes = File.ReadAllBytes(filename);
+            var bytes = File.ReadAllBytes(filePath);
             var game = new Game(bytes);
 
             int i = DataLoader.ReadInt(bytes, game);

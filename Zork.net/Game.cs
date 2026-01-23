@@ -75,9 +75,9 @@ namespace Zork.Core
         //public ParserVector ParserVector { get; } = new ParserVector();
         public ParserVectors ParserVectors { get; } = new ParserVectors();
 
-        public pv pv_1 { get; set; } = new pv();
-        public objvec objvec { get; set; } = new objvec();
-        public prpvec prpvec { get; set; } = new prpvec();
+        public Pv pv_1 { get; set; } = new Pv();
+        public Objvec objvec { get; set; } = new Objvec();
+        public Prpvec prpvec { get; set; } = new Prpvec();
 
         public int DataPosition { get; set; }
         public byte[] Data { get; }
@@ -317,7 +317,7 @@ namespace Zork.Core
             /* 						!DEFAULT REMARK. */
             if (this.Hack.thfact)
             {
-                actors.thiefd_(this);
+                Actors.thiefd_(this);
             }
             /* 						!THIEF DEMON. */
             if (this.ParserVectors.prswon)

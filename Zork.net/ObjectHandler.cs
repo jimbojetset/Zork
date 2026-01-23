@@ -116,9 +116,6 @@ namespace Zork.Core
             }
 
             throw new InvalidOperationException($"PROGRAM ERROR 40, PARAMETER={objId}");
-            //bug_(40, obj);
-            // !NO, DIE.
-            return ret_val;
         }
 
         /// <summary>
@@ -1559,7 +1556,7 @@ namespace Zork.Core
         /* O103--	TROLL, DONE EXTERNALLY. */
 
         L11000:
-            ret_val = villns.trollp_(game, arg);
+            ret_val = Villns.trollp_(game, arg);
             /* 						!TROLL PROCESSOR. */
             return ret_val;
 
@@ -1708,14 +1705,14 @@ namespace Zork.Core
         /* O109--	CYCLOPS, PROCESSED EXTERNALLY. */
 
         L22000:
-            ret_val = villns.cyclop_(game, arg);
+            ret_val = Villns.cyclop_(game, arg);
             /* 						!CYCLOPS */
             return ret_val;
 
         /* O110--	THIEF, PROCESSED EXTERNALLY */
 
         L25000:
-            ret_val = villns.thiefp_(game, arg);
+            ret_val = Villns.thiefp_(game, arg);
             return ret_val;
 
         /* O111--	WINDOW */
@@ -1759,7 +1756,7 @@ namespace Zork.Core
         L35000:
             MessageHandler.Speak(50, game);
             /* 						!TIME TO FLY, JACK. */
-            f = AdventurerHandler.moveto_(game, bats.batdrp[game.rnd_(9)], game.Player.Winner);
+            f = AdventurerHandler.moveto_(game, Bats.batdrp[game.rnd_(9)], game.Player.Winner);
             /* 						!SELECT RANDOM DEST. */
             f = RoomHandler.RoomDescription(0, game);
             return ret_val;

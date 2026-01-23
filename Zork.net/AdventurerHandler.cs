@@ -85,10 +85,11 @@ namespace Zork.Core
         {
             int[] rlist = new int[] { 8, 6, 36, 35, 34, 4, 34, 6, 5 };
 
-            int i__1;
-            int nonofl;
-            bool f;
-            int i, j;
+            // Note: Variables below were used in disabled resurrection code
+            // int i__1;
+            // int nonofl;
+            // bool f;
+            // int i, j;
 
             MessageHandler.Speak(desc, game);
             // !DESCRIBE SAD STATE.
@@ -124,6 +125,8 @@ namespace Zork.Core
 
             // always exit for plopbot's purposes
             goto L1000;
+
+            /* NOTE: The following code is intentionally unreachable - disabled for "plopbot" purposes
             //    if (game.State.Deaths >= 2) {
             //	goto L1000;
             //    }
@@ -243,6 +246,7 @@ namespace Zork.Core
                 ;
             }
             return;
+            END OF DISABLED CODE */
 
         // CAN'T OR WON'T CONTINUE, CLEAN UP AND EXIT.
 

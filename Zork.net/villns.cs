@@ -4,7 +4,7 @@ using Zork.Core.Room;
 
 namespace Zork.Core
 {
-    public static class villns
+    public static class Villns
     {
         /* TROLLP-	TROLL FUNCTION */
 

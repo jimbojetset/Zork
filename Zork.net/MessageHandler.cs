@@ -12,8 +12,9 @@ namespace Zork.Core
 
         public static void more_output(string output) => Console.Write(output);
 
-        public static void more_input()
+        public static string more_input()
         {
+            return Console.ReadLine() ?? string.Empty;
         }
 
         /// <summary>

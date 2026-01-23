@@ -830,8 +830,6 @@ namespace Zork.Core
         /// <param name="game"></param>
         private static void unpack_(int oldj, out int j, Game game)
         {
-            int i;
-
             // !CLEAR SYNTAX.
             game.Syntax.dfl1 = 0;
             game.Syntax.dfl2 = 0;
@@ -3347,14 +3345,6 @@ namespace Zork.Core
             }
 
             throw new InvalidOperationException();
-            //bug_(7, ri);
-
-            /* ALL VERB PROCESSORS RETURN HERE TO DECLARE FAILURE. */
-
-            /* L10: */
-            ret_val = false;
-            /* 						!LOSE. */
-            return ret_val;
 
         /* JOKE PROCESSOR. */
         /* FIND PROPER ENTRY IN JOKES, USE IT TO SELECT STRING TO PRINT. */
@@ -3629,7 +3619,8 @@ namespace Zork.Core
                 return ret_val;
             }
         /* 						!ASK FOR Y/N DECISION. */
-        //exit_();
+            game.Exit();
+            return ret_val;
         /* 						!BYE. */
         /* SVERBS, PAGE 4 */
 
@@ -4201,18 +4192,18 @@ namespace Zork.Core
         }
     }
 
-    public class pv
+    public class Pv
     {
         public int act { get; set; }//, o1, o2, p1, p2;
     }
 
-    public class objvec
+    public class Objvec
     {
         public int o1 { get; set; }
         public int o2 { get; set; }
     }
 
-    public class prpvec
+    public class Prpvec
     {
         public int p1 { get; set; }
         public int p2 { get; set; }

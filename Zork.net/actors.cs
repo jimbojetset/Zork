@@ -4,7 +4,7 @@ using Zork.Core.Room;
 
 namespace Zork.Core
 {
-    public static class actors
+    public static class Actors
     {
         /* AAPPLI- APPLICABLES FOR ADVENTURERS */
 

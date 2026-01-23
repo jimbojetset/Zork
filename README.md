@@ -74,6 +74,14 @@ Move by typing a direction:
 - Save often - it's easy to die in Zork!
 - If you get stuck, try different verbs or look more carefully at your surroundings
 
+### Walkthroughs & Solutions
+
+If you get stuck or want a complete runthrough of the game, these resources can help:
+
+- **[GameFAQs Zork I Walkthroughs](https://gamefaqs.gamespot.com/pc/564446-zork-i/faqs)** - Multiple complete walkthroughs and guides
+- **[IF Archive Dungeon Solution](https://www.ifarchive.org/if-archive/solutions/dungeon.sol)** - Step-by-step solution to Dungeon version 3.1
+- **[IF Archive Infocom Hints & Solutions](https://www.ifarchive.org/indexes/if-archive/infocom/hints/solutions/)** - Hints and solutions for Infocom games including Zork
+
 ## Project Structure
 
 - `Zork/` - Main executable project

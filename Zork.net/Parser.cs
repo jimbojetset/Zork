@@ -3212,7 +3212,7 @@ namespace Zork.Core
                 i = (int)XSearch.xdown;
             }
             /* 						!UNLESS CLIMB DN. */
-            f = (game.Objects.oflag2[game.ParserVectors.prso - 1] & ObjectFlags2.CLMBBT) != 0;
+            f = game.ParserVectors.prso != 0 && (game.Objects.oflag2[game.ParserVectors.prso - 1] & ObjectFlags2.CLMBBT) != 0;
             if (f && dso3.findxt_(game, i, game.Player.Here))
             {
                 goto L87500;

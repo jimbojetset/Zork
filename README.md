@@ -1,5 +1,7 @@
 # Zork.net
 
+[Play Zork in your browser](https://jimbojetset.github.io/Zork/)
+
 A C# port of Dungeon (Zork I) - the classic text adventure game originally developed at MIT in the late 1970s.
 
 ## About
@@ -8,27 +10,43 @@ Zork is one of the earliest interactive fiction computer games. You explore the 
 
 This is a port of the original Fortran source code to C#, targeting .NET 10.
 
-## Requirements
+## Browser game
+
+The game runs locally in your browser using WebAssembly. Type a command and press Enter, or use the buttons below the transcript. The up and down arrow keys recall earlier commands.
+
+Use **Save** before leaving the page. **Restore** loads the last save from the same browser profile on this device. Each save replaces the previous one. The browser stores the random seed and command history locally, then replays the commands to restore your game. Clearing site data deletes the save.
+
+## Building from source
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- For the web build, install the WebAssembly tools with `dotnet workload install wasm-tools`.
 
-## Building
-
-From the repository root:
+Build the solution from the repository root.
 
 ```bash
 dotnet build
 ```
 
-## Running
+### Run the browser game locally
 
-From the repository root:
+Publish the web project and serve the generated `wwwroot` over HTTP. For example, with Python 3 installed, run
+
+```bash
+dotnet publish Zork.Web -c Release -o Zork.Web/bin/site
+python3 -m http.server 8080 --bind 127.0.0.1 --directory Zork.Web/bin/site/wwwroot
+```
+
+Open [localhost:8080](http://localhost:8080/). GitHub Pages serves the contents of the published `wwwroot` from the root of the `gh-pages` branch. Keep `.nojekyll` there so Pages serves the `_framework` directory. Changes to `main` require a new publish to update the site.
+
+### Run the console game
+
+From the repository root, run
 
 ```bash
 dotnet run --project Zork/Zork.csproj
 ```
 
-Or navigate to the Zork directory first:
+Alternatively, run it from the Zork directory.
 
 ```bash
 cd Zork
@@ -63,8 +81,8 @@ Move by typing a direction:
 | Command | Description |
 |---------|-------------|
 | `SCORE` | Check your current score |
-| `SAVE` | Save your game |
-| `RESTORE` | Restore a saved game |
+| `SAVE` | Save your game in this browser |
+| `RESTORE` | Restore a browser save |
 | `QUIT` | Exit the game |
 
 ### Tips
@@ -84,7 +102,8 @@ If you get stuck or want a complete runthrough of the game, these resources can 
 
 ## Project Structure
 
-- `Zork/` - Main executable project
+- `Zork/` - Console game
+- `Zork.Web/` - Browser game and static site
 - `Zork.net/` - Core game library containing all game logic
   - `dtextc.dat` - Game data file (room descriptions, messages, etc.)
 

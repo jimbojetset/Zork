@@ -9,26 +9,14 @@ namespace Zork.Core
     {
         public static string ReadLine(int who)
         {
-            string buffer;
+            if (who != 0)
+                Console.Write(">");
+            return FormatInput(Console.ReadLine() ?? string.Empty);
+        }
 
-            switch (who + 1)
-            {
-                case 1: goto L90;
-                case 2: goto L10;
-            }
-
-        L10:
-            Console.Write(">");
-
-        L90:
-            buffer = Console.ReadLine();
-            if (buffer.Length > 1)
-                if (buffer[0] == '!')
-                {
-                    buffer = buffer.TrimStart(new[] { '!' });
-                }
-
-            return buffer.ToUpper() + '\0';
+        internal static string FormatInput(string buffer)
+        {
+            return buffer.TrimStart('!').ToUpperInvariant() + '\0';
         }
 
         /// <summary>
@@ -231,6 +219,11 @@ namespace Zork.Core
 
             // !IGNORE IF TOO MANY CHAR.
             k = op + cp / 3;
+            if (k >= outbuf.Length)
+            {
+                MessageHandler.Speak(601, game);
+                return false;
+            }
 
             // !COMPUTE WORD INDEX.
             switch (cp % 3 + 1)
@@ -3613,15 +3606,9 @@ namespace Zork.Core
 
         L15000:
             AdventurerHandler.score_(game, true);
-            /* 						!TELLL SCORE. */
-            if (!dso3.yesno_(game, 343, 0, 0))
-            {
-                return ret_val;
-            }
-        /* 						!ASK FOR Y/N DECISION. */
-            game.Exit();
+            game.QuitRequested = true;
             return ret_val;
-        /* 						!BYE. */
+
         /* SVERBS, PAGE 4 */
 
         /* V85--	FOLLOW (USED IN ENDGAME) */

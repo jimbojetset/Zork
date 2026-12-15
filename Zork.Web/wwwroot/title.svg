@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 42" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff7ca"/><stop offset=".45" stop-color="#ffdb84"/>
+      <stop offset=".46" stop-color="#f7bf64"/><stop offset="1" stop-color="#e79743"/>
+    </linearGradient>
+    <path id="letters" fill-rule="evenodd" d="M4 3h31v6h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h-3v3h15v-3h3v-4h3v13H3v-6h3v-3h3v-3h3v-3h3v-3h3v-3h3v-3h3V9H10v3H7v4H4Z
+    M45 3h20v3h3v3h3v21h-3v3h-3v3H45v-3h-3v-3h-3V9h3V6h3Zm5 5v2h-2v19h2v2h10v-2h2V10h-2V8Z
+    M75 3h26v3h3v3h3v10h-3v3h-6v3h3v3h3v3h4v5H96v-3h-2v-4h-3v-4h-3v-2h-2v8h3v5H75v-5h3V8h-3Zm11 5v10h10v-2h2v-6h-2V8Z
+    M111 3h15v5h-3v9h3v-3h3v-3h3V8h-3V3h15v5h-3v3h-3v3h-3v3h-3v4h3v3h3v3h3v4h4v5h-15v-5h2v-2h-3v-3h-3v-3h-3v8h3v5h-15v-5h3V8h-3Z"/>
+  </defs>
+  <use href="#letters" y="2" stroke="#080d20" stroke-width="5"/>
+  <use href="#letters" y="2" stroke="#884428" stroke-width="1" fill="#75412d"/>
+  <use href="#letters" fill="url(#gold)"/>
+</svg>

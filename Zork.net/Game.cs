@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using Zork.Core.Clock;
 using Zork.Core.Helpers;
 using Zork.Core.Object;
@@ -8,8 +9,11 @@ namespace Zork.Core
 {
     public class Game
     {
-        public Game(byte[] bytes)
+        public Game(byte[] bytes) : this(bytes, DateTime.Now.Millisecond) { }
+
+        internal Game(byte[] bytes, int seed)
         {
+            Random = new Random(seed);
             this.Data = bytes;
             this.State.ltshft = 10;
             this.State.MaxScore = this.State.ltshft;
@@ -52,7 +56,7 @@ namespace Zork.Core
         public Last Last { get; } = new Last();
         public Hack Hack { get; } = new Hack();
         public Flags Flags { get; } = new Flags();
-        public Random Random { get; } = new Random(DateTime.Now.Millisecond);
+        public Random Random { get; }
         public Exits Exits { get; } = new Exits();
         public Rooms Rooms { get; } = new Rooms();
         public Switches Switches { get; } = new Switches();
@@ -96,8 +100,18 @@ namespace Zork.Core
             isRunning = false;
         }
 
-        public void Play()
+        public void Play() => PlayAsync(prompt =>
         {
+            if (prompt)
+                Console.Write(">");
+            return Task.FromResult(Console.ReadLine());
+        }).GetAwaiter().GetResult();
+
+        internal bool QuitRequested { get; set; }
+
+        public async Task PlayAsync(Func<bool, Task<string>> readLine)
+        {
+            string input = string.Empty;
             MessageHandler.Speak(1, this);
             bool result = RoomHandler.RoomDescription(3, this);
             bool f = false;
@@ -115,11 +129,12 @@ namespace Zork.Core
                 this.Player.Winner = (int)AIndices.player;
                 this.Player.TelFlag = false;
 
-                string input = string.Empty;
-
                 if (this.ParserVectors.prscon <= 1)
                 {
-                    input = Parser.ReadLine(1);
+                    string command = await readLine(true);
+                    if (command == null)
+                        return;
+                    input = Parser.FormatInput(command);
                     this.ParserVectors.prscon = 1;
                 }
 
@@ -152,6 +167,16 @@ namespace Zork.Core
                     goto L400;
                 }
 
+                if (QuitRequested)
+                {
+                    QuitRequested = false;
+                    if (await dso3.AskYesNo(this, 343, 0, 0, () => readLine(false)))
+                    {
+                        Exit();
+                        return;
+                    }
+                }
+
             L350:
                 if (!Flags.echof && this.Player.Here == (int)RoomIndices.echor)
                 {
@@ -180,7 +205,10 @@ namespace Zork.Core
             // IF INPUT IS NOT 'ECHO' OR A DIRECTION, JUST ECHO.
 
             L1000:
-                input = Parser.ReadLine(0);
+                string echo = await readLine(false);
+                if (echo == null)
+                    return;
+                input = Parser.FormatInput(echo);
 
                 // !CHARGE FOR MOVES.
                 ++this.State.Moves;

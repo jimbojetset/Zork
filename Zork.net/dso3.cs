@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using Zork.Core.Object;
 
 namespace Zork.Core
@@ -165,44 +166,29 @@ namespace Zork.Core
 
         public static bool yesno_(Game game, int q, int y, int n)
         {
-            /* System generated locals */
-            bool ret_val;
+            return AskYesNo(game, q, y, n, () => Task.FromResult(MessageHandler.more_input()))
+                .GetAwaiter().GetResult();
+        }
 
-            /* Local variables */
-            string ans;
-
-        L100:
-            MessageHandler.rspeak_(game, q);
-            /* 						!ASK */
-            //(void) fflush(stdout);
-            //(void) fgets(ans, sizeof ans, stdin);
-            ans = MessageHandler.more_input();
-            /* 						!GET ANSWER */
-            if (ans.Length > 0 && (ans[0] == 'Y' || ans[0] == 'y'))
+        internal static async Task<bool> AskYesNo(Game game, int question, int yes, int no,
+            Func<Task<string>> readLine)
+        {
+            while (true)
             {
-                goto L200;
+                MessageHandler.Speak(question, game);
+                string answer = await readLine();
+                if (answer == null || answer.StartsWith("Y", StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageHandler.Speak(yes, game);
+                    return true;
+                }
+                if (answer.StartsWith("N", StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageHandler.Speak(no, game);
+                    return false;
+                }
+                MessageHandler.Speak(6, game);
             }
-            if (ans.Length > 0 && (ans[0] == 'N' || ans[0] == 'n'))
-            {
-                goto L300;
-            }
-            MessageHandler.rspeak_(game, 6);
-            /* 						!SCOLD. */
-            goto L100;
-
-        L200:
-            ret_val = true;
-            /* 						!YES, */
-            MessageHandler.rspeak_(game, y);
-            /* 						!OUT WITH IT. */
-            return ret_val;
-
-        L300:
-            ret_val = false;
-            /* 						!NO, */
-            MessageHandler.rspeak_(game, n);
-            /* 						!LIKEWISE. */
-            return ret_val;
         }
     }
 }

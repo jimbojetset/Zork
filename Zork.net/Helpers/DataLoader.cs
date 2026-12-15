@@ -27,8 +27,12 @@ namespace Zork.Core.Helpers
                 throw new FileNotFoundException("Unable to find data file: " + filename);
             }
 
-            var bytes = File.ReadAllBytes(filePath);
-            var game = new Game(bytes);
+            return LoadData(File.ReadAllBytes(filePath), DateTime.Now.Millisecond);
+        }
+
+        public static Game LoadData(byte[] bytes, int seed)
+        {
+            var game = new Game(bytes, seed);
 
             int i = DataLoader.ReadInt(bytes, game);
             int j = DataLoader.ReadInt(bytes, game);

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#080e1b">
+  <title>Zork · The Great Underground Empire</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header>
+    <h1><img src="title.svg" alt="Zork"><span>The Great Underground Empire</span></h1>
+  </header>
+  <main>
+    <section aria-label="Adventure">
+      <div class="status">
+        <h2><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg><span id="room">Loading…</span></h2>
+        <div>Score <b id="score">–</b></div>
+        <div>Moves <b id="moves">–</b></div>
+      </div>
+      <div id="log" role="log" tabindex="0" aria-label="Game transcript"><noscript>Enable JavaScript to play Zork.</noscript></div>
+      <form id="command">
+        <label for="input" aria-label="Command">&gt;</label>
+        <input id="input" maxlength="150" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Loading game…" disabled>
+        <button disabled>Enter <svg viewBox="0 0 24 24"><path d="M20 5v10H4m6-6-6 6 6 6"/></svg></button>
+      </form>
+    </section>
+    <nav aria-label="Game controls">
+      <button data-command="look"><svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>Look</button>
+      <button data-command="inventory"><svg viewBox="0 0 24 24"><path d="M9 6V3h6v3M5 21V11a7 6 0 0 1 14 0v10H5Zm3 0v-7h8v7M9 10h6"/></svg>Inventory</button>
+      <button id="move"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7Z"/></svg>Move</button>
+      <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2l-2 2V14m0 3h.01"/></svg>Help</button>
+      <button id="save"><svg viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3ZM8 3v6h8V3M7 21v-8h10v8"/></svg>Save</button>
+      <button id="restore"><svg viewBox="0 0 24 24"><path d="M3 10V5h7l2 3h8v3M3 20l-1-9h20l-3 9Z"/></svg>Restore</button>
+      <button id="restart"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Restart</button>
+    </nav>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to play</h2>
+    <p>Type a command and press Enter. Try <strong>open mailbox</strong>, then <strong>take leaflet</strong> and <strong>read leaflet</strong>.</p>
+    <p>Travel with <strong>north</strong>, <strong>sw</strong>, <strong>up</strong> or another direction. Use <strong>look</strong> to see the room and <strong>i</strong> to check your inventory.</p>
+    <p>Use ↑ and ↓ to recall commands. <strong>Save</strong> keeps one game in this browser. Choose <strong>Restore</strong> to return to it after reloading.</p>
+    <form method="dialog"><button>Back to game</button></form>
+  </dialog>
+  <dialog id="compass" aria-label="Move">
+    <h2>Move</h2>
+    <div>
+      <button data-command="nw">NW</button><button data-command="n">N</button><button data-command="ne">NE</button>
+      <button data-command="w">W</button><button data-command="up">Up</button><button data-command="e">E</button>
+      <button data-command="sw">SW</button><button data-command="s">S</button><button data-command="se">SE</button>
+    </div>
+    <button data-command="down">Down</button>
+    <form method="dialog"><button>Cancel</button></form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p id="warning"></p>
+    <form method="dialog"><button autofocus>Cancel</button><button id="accept" value="yes"></button></form>
+  </dialog>
+</body>
+</html>

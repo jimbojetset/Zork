@@ -6,11 +6,11 @@ A C# port of Dungeon (Zork I) - the classic text adventure game originally devel
 
 Zork is one of the earliest interactive fiction computer games. You explore the ruins of an ancient empire lying far underground, solving puzzles and collecting treasures. The game is entirely text-based - you type commands and the game describes what happens.
 
-This is a port of the original Fortran source code to C#, targeting .NET 9.
+This is a port of the original Fortran source code to C#, targeting .NET 10.
 
 ## Requirements
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 
 ## Building
 

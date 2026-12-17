@@ -385,7 +385,7 @@ namespace Zork.Core
             // !UNPACK DFLT SYNTAX.
 
             // TRY TO FILL DIRECT OBJECT SLOT IF THAT WAS THE PROBLEM.
-            if (game.Syntax.vflag.HasFlag(SyntaxFlags.SDIR) || game.objvec.o1 != 0)
+            if ((game.Syntax.vflag & SyntaxFlags.SDIR) == 0 || game.objvec.o1 != 0)
             {
                 goto L4000;
             }
